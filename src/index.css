@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-beige-100 text-navy-900 font-sans antialiased; }
+  h1, h2, h3 { @apply font-serif; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition disabled:opacity-50; }
+  .btn-primary { @apply btn bg-navy-800 text-white hover:bg-navy-700; }
+  .btn-outline { @apply btn border border-navy-800 text-navy-800 hover:bg-navy-800 hover:text-white; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .input { @apply w-full rounded-lg border border-beige-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-navy-600 focus:ring-2 focus:ring-navy-200; }
+  .card { @apply rounded-2xl bg-white shadow-sm border border-beige-200; }
+  .container-x { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
+}
+
+@keyframes ringPop {
+  from { opacity: 0; transform: scale(.8) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes trophyBounce {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-6px) rotate(6deg); }
+}
+@keyframes ringGlow {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--ring)); }
+  50%      { filter: drop-shadow(0 0 10px var(--ring)); }
+}
+
+.ring-pop      { animation: ringPop .6s cubic-bezier(.2,.9,.3,1.1) both; }
+.trophy-bounce { animation: trophyBounce 1.4s ease-in-out infinite; }
+.ring-done svg { animation: ringGlow 2s ease-in-out infinite; }
+

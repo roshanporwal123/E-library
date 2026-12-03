@@ -1,0 +1,401 @@
+/* =========================================================
+   OpenBookStats.css  (complete)
+   ========================================================= */
+
+/* ---------- Section ---------- */
+.ob-section {
+  position: relative;
+  overflow: hidden;
+  margin: 50px auto;
+  max-width: 1100px;
+  padding: 60px 30px 70px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #0a1a3a, #14305c, #1d3a73, #0f2550, #0a1a3a);
+  background-size: 300% 300%;
+  animation: ob-bgshift 16s ease infinite;
+  color: #fdf6e3;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+@keyframes ob-bgshift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- Animated background layer ---------- */
+.ob-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ob-float {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.3;
+}
+
+/* glow orbs */
+.ob-orbs { position: absolute; inset: 0; }
+.ob-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+}
+.ob-orb-1 { width: 320px; height: 320px; top: -90px; left: 8%; background: rgba(242, 204, 143, 0.22); }
+.ob-orb-2 { width: 380px; height: 380px; bottom: -130px; right: 6%; background: rgba(224, 122, 95, 0.2); }
+.ob-orb-3 { width: 260px; height: 260px; top: 40%; left: 55%; background: rgba(129, 178, 154, 0.16); }
+
+/* rotating light rays */
+.ob-rays-wrap {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 0;
+  height: 0;
+}
+.ob-rays {
+  position: absolute;
+  left: -480px;
+  top: -480px;
+  width: 960px;
+  height: 960px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(242, 204, 143, 0.13) 0deg 7deg,
+    transparent 7deg 22deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  opacity: 0.4;
+}
+
+/* twinkling stars */
+.ob-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fdf6e3;
+  box-shadow: 0 0 8px 2px rgba(253, 246, 227, 0.7);
+  opacity: 0.1;
+}
+
+/* rising mini books */
+.ob-rise {
+  position: absolute;
+  bottom: -50px;
+  width: 22px;
+  height: 30px;
+  border-radius: 2px 4px 4px 2px;
+  border-left: 5px solid rgba(0, 0, 0, 0.3);
+  opacity: 0;
+}
+.ob-rise::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* falling pages */
+.ob-page-fall {
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 22px;
+  border-radius: 2px 4px 4px 2px;
+  background: linear-gradient(135deg, #fdf6e3, #f2cc8f);
+  opacity: 0;
+}
+.ob-page-fall::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  background: rgba(20, 48, 92, 0.35);
+  box-shadow: 0 5px 0 rgba(20, 48, 92, 0.3), 0 10px 0 rgba(20, 48, 92, 0.25);
+}
+
+/* ---------- Heading ---------- */
+.ob-head,
+.ob-stage,
+.ob-replay {
+  position: relative;
+  z-index: 2;
+}
+.ob-head { margin-bottom: 40px; }
+.ob-tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid #f2cc8f;
+  border-radius: 999px;
+  background: rgba(242, 204, 143, 0.12);
+  color: #f2cc8f;
+  font-size: 14px;
+}
+.ob-head h2 {
+  margin: 14px 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(26px, 4vw, 42px);
+  background: linear-gradient(90deg, #f2cc8f, #e07a5f, #f2cc8f);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ob-shimmer 3s linear infinite;
+}
+@keyframes ob-shimmer {
+  to { background-position: -200% 0; }
+}
+.ob-head p { margin: 0; opacity: 0.8; }
+
+/* ---------- Book stage ---------- */
+.ob-stage { perspective: 1900px; }
+
+.ob-book {
+  position: relative;
+  width: min(900px, 100%);
+  height: 420px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.ob-glow {
+  position: absolute;
+  inset: -30px;
+  border-radius: 24px;
+  background: radial-gradient(circle, rgba(242, 204, 143, 0.28), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* pages */
+.ob-page,
+.ob-face {
+  box-sizing: border-box;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(20, 48, 92, 0.07) 31px 32px),
+    #fdf6e3;
+  color: #2b2d42;
+}
+
+/* right page (stats) */
+.ob-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  padding: 34px 30px;
+  border-radius: 4px 16px 16px 4px;
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5), inset 14px 0 18px -10px rgba(0, 0, 0, 0.25);
+  text-align: left;
+}
+.ob-right h4 {
+  margin: 0 0 20px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  color: #14305c;
+}
+
+/* stats */
+.ob-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ob-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(20, 48, 92, 0.12);
+}
+.ob-icon {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border-radius: 12px;
+  background: #f2cc8f;
+}
+.ob-val {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #e07a5f;
+  line-height: 1;
+}
+.ob-label {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #4a4e69;
+}
+
+/* flipping leaf */
+.ob-leaf {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 3;
+}
+.ob-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ob-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 4px 16px 16px 4px;
+  background: linear-gradient(145deg, #7a2e3b, #4a1624);
+  border: 3px solid #f2cc8f;
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5);
+  color: #f2cc8f;
+}
+.ob-cover-ico { font-size: 58px; }
+.ob-front strong {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  letter-spacing: 1px;
+}
+.ob-front em {
+  font-size: 13px;
+  opacity: 0.7;
+  font-style: normal;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.ob-back {
+  transform: rotateY(180deg);
+  border-radius: 16px 4px 4px 16px;
+  box-shadow: inset -14px 0 18px -10px rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+
+/* left page content */
+.ob-left-inner { text-align: center; }
+.ob-mark { font-size: 40px; }
+.ob-left-inner h3 {
+  margin: 10px 0 14px;
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  color: #14305c;
+}
+.ob-quote {
+  margin: 0 0 12px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #4a4e69;
+}
+.ob-sign {
+  font-size: 13px;
+  color: #e07a5f;
+  font-weight: 600;
+}
+
+/* spine */
+.ob-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  margin-left: -3px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35));
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 3px;
+}
+
+.ob-left-mobile { display: none; }
+
+/* ---------- Replay button ---------- */
+.ob-replay {
+  margin-top: 34px;
+  padding: 10px 22px;
+  border: 1.5px solid #f2cc8f;
+  border-radius: 999px;
+  background: rgba(242, 204, 143, 0.1);
+  color: #f2cc8f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+.ob-replay:hover {
+  background: #f2cc8f;
+  color: #14305c;
+  transform: scale(1.06);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .ob-section { padding: 40px 14px 44px; }
+
+  .ob-book {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ob-leaf,
+  .ob-spine,
+  .ob-glow { display: none; }
+
+  .ob-right {
+    position: static;
+    width: 100%;
+    padding: 24px 18px;
+    border-radius: 16px;
+    order: 2;
+  }
+  .ob-left-mobile {
+    display: block;
+    order: 1;
+    padding: 24px 18px;
+    border-radius: 16px;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+  }
+  .ob-stats { gap: 10px; }
+  .ob-val { font-size: 22px; }
+
+  .ob-rays {
+    left: -320px;
+    top: -320px;
+    width: 640px;
+    height: 640px;
+  }
+  .ob-orb-3 { display: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ob-section,
+  .ob-head h2 { animation: none; }
+}
