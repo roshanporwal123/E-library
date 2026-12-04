@@ -56,6 +56,7 @@
 import MembershipPlans from "../components/categories/MembershipPlans";
 import ContactMap from "../components/categories/ContactMap";
 import Footer from "../components/Footer";
+import { useEffect, useMemo, useState } from "react";
 
 const facilities = [
   "High-Speed Wi-Fi",
@@ -75,9 +76,25 @@ const rules = [
 ];
 
 export default function About() {
+    const [menuOpen, setMenuOpen] = useState(false);
+  
   return (
     <>
-      <div style={{ flex: 1 }}>
+     <div style={{ flex: 1 }}>
+      {/* NAVBAR */}
+      <header className="navbar">
+        <a href="/" className="logo">📚 E-Library</a>
+        <button className="menu-btn" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
+        <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <a href="/">Home</a>
+          <a href="/books" className="active-link">Books</a>
+          <a href="/categories">Categories</a>
+          <a href="/about">About Us</a>
+          <a href="/login" className="nav-login">Login</a>
+          <a href="/register" className="nav-register">Register</a>
+        </nav>
+      </header>
+
         {/* Hero */}
         <section
           className="relative py-20 text-center text-white"

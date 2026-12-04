@@ -224,6 +224,7 @@ const ICONS = {
 const getIcon = (name = "") => ICONS[name.toLowerCase()] || "📘";
 
 export default function Categories() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
@@ -293,6 +294,20 @@ export default function Categories() {
 
   return (
     <>
+     {/* NAVBAR */}
+      <header className="navbar">
+        <a href="/" className="logo">📚 E-Library</a>
+        <button className="menu-btn" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
+        <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <a href="/">Home</a>
+          <a href="/books" className="active-link">Books</a>
+          <a href="/categories">Categories</a>
+          <a href="/about">About Us</a>
+          <a href="/login" className="nav-login">Login</a>
+          <a href="/register" className="nav-register">Register</a>
+        </nav>
+      </header>
+
       <section className="bg-[#f5efe3] px-4 pt-12 pb-0">
         <div className="mx-auto max-w-6xl pb-16">
           {/* Header */}
