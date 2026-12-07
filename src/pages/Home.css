@@ -162,6 +162,71 @@ html, body {
 .hero-text { min-width: 0; }
 .stack { max-width: 100%; }
 
+
+/* ===== BOOK STACK ANIMATION ===== */
+@keyframes bookDrop {
+  0%   { opacity: 0; transform: translateY(-140px) rotate(-8deg); }
+  60%  { opacity: 1; transform: translateY(8px) rotate(2deg); }
+  80%  { transform: translateY(-4px) rotate(-1deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@keyframes bookFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.stack {
+  cursor: pointer;
+  transition: scale 0.25s ease, box-shadow 0.25s ease;
+}
+.stack:hover {
+  scale: 1.06;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* neeche wali book pehle girti hai, upar wali baad mein */
+.s4 { animation: bookDrop 0.9s ease-out 0s both,   bookFloat 3.2s ease-in-out 1.0s infinite; }
+.s3 { animation: bookDrop 0.9s ease-out 0.25s both, bookFloat 3.6s ease-in-out 1.3s infinite; }
+.s2 { animation: bookDrop 0.9s ease-out 0.5s both,  bookFloat 3.0s ease-in-out 1.6s infinite; }
+.s1 { animation: bookDrop 0.9s ease-out 0.75s both, bookFloat 3.4s ease-in-out 1.9s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stack { animation: none !important; }
+}
+
+  /* ===== FLYING BOOK ===== */
+.flying-book {
+  position: fixed;
+  top: 60%;
+  left: -60px;
+  z-index: 50;
+  pointer-events: none;
+  animation: flyAcross 16s linear infinite;
+}
+.flying-book span {
+  display: block;
+  font-size: 2.4rem;
+  filter: drop-shadow(0 6px 6px rgba(11, 31, 58, 0.3));
+  animation: bookWave 2.4s ease-in-out infinite;
+}
+
+@keyframes flyAcross {
+  from { left: -60px; }
+  to   { left: 105vw; }
+}
+@keyframes bookWave {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50%      { transform: translateY(-40px) rotate(8deg); }
+}
+
+@media (max-width: 600px) {
+  .flying-book span { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flying-book, .flying-book span { animation: none; }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .footer { grid-template-columns: 1fr 1fr; }
@@ -246,3 +311,4 @@ html, body {
   .hero h1 { font-size: 1.65rem; }
   .cat-grid { grid-template-columns: 1fr; }
 }
+

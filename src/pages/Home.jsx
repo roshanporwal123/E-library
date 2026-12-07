@@ -81,6 +81,7 @@ function Section({ title, subtitle, books }) {
   );
 }
 
+
 export default function Home() {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -165,6 +166,7 @@ export default function Home() {
           </div>
         ))}
       </section>
+
        
        <DigitalBookshelf />
        <BestsellerShelf/>

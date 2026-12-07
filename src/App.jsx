@@ -21,6 +21,11 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      {!isAdmin && (
+      <div className="flying-book" aria-hidden="true">
+        <span>📖</span>
+      </div>
+      )}
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
