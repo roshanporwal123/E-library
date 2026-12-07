@@ -144,7 +144,7 @@ html, body {
 }
 
 /* RESPONSIVE */
-@media (max-width: 800px) {
+/* @media (max-width: 800px) {
   .hero { flex-direction: column; padding: 40px 6%; }
   .hero h1 { font-size: 2.2rem; }
   .menu-btn { display: block; }
@@ -152,4 +152,97 @@ html, body {
   .nav-links.open { display: flex; }
   .footer { grid-template-columns: 1fr; }
   .s1, .s2, .s3, .s4 { width: 240px; }
+} */
+
+/* ===== GLOBAL OVERFLOW FIX ===== */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+.hero-text { min-width: 0; }
+.stack { max-width: 100%; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .footer { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 40px 6%;
+    gap: 28px;
+  }
+  .hero h1 { font-size: 2.2rem; }
+  .hero p { max-width: 100%; }
+  .search-bar { max-width: 100%; }
+
+  .hero-art { width: 100%; }
+  .s1, .s2, .s3, .s4 { width: 100%; max-width: 320px; }
+
+  .menu-btn { display: block; }
+  .nav-links {
+    display: none; width: 100%; flex-direction: column;
+    align-items: flex-start; padding-top: 14px;
+  }
+  .nav-links.open { display: flex; }
+
+  .footer { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .navbar { padding: 12px 5%; }
+  .logo { font-size: 1.25rem; }
+
+  .hero { padding: 32px 5%; }
+  .hero h1 { font-size: 1.9rem; }
+  .tag { font-size: 0.8rem; }
+
+  /* search bar stack */
+  .search-bar {
+    flex-direction: column;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    gap: 10px;
+    overflow: visible;
+  }
+  .search-bar input {
+    width: 100%;
+    min-width: 0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.12);
+  }
+  .search-bar button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  .section { padding: 36px 5% 10px; }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .section-head h2 { font-size: 1.45rem; }
+
+  .grid { grid-template-columns: 1fr; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  .stats { margin: 40px 5% 0; padding: 28px 14px; }
+  .stat h3 { font-size: 1.6rem; }
+
+  .cta { padding: 48px 5%; }
+  .cta h2 { font-size: 1.5rem; }
+
+  .footer { padding: 36px 5% 20px; }
+}
+
+@media (max-width: 360px) {
+  .hero h1 { font-size: 1.65rem; }
+  .cat-grid { grid-template-columns: 1fr; }
 }
