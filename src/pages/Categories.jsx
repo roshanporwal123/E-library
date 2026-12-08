@@ -188,6 +188,7 @@ import FeaturedCarousel from "../components/categories/FeaturedCarousel";
 import CategoryOrbit from "../components/categories/CategoryOrbit";
 import MoodPicker from "../components/categories/MoodPicker";
 import ReadingProgressCategories from "../components/categories/ReadingProgressCategories";
+import CategoryExplorer from "../components/categories/CategoryExplorer";
 import Footer from "../components/Footer";
 
 // import CategoryCarousel3D from "../components/categories/CategoryCarousel3D";
@@ -376,6 +377,7 @@ export default function Categories() {
           <CategoryOrbit />
           <MoodPicker />
           <ReadingProgressCategories />
+          <CategoryExplorer />
         </div>
       </section>
 
