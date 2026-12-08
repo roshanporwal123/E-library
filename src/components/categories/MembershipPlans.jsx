@@ -245,7 +245,7 @@ export default function MembershipPlans() {
             cancel at any time.
           </p>
 
-          {/* Billing toggle */}
+          {/* Billing toggle
           <div className="mt-6 inline-flex items-center gap-3">
             <div className="relative inline-flex rounded-full bg-slate-100 p-1">
               <span
@@ -268,8 +268,32 @@ export default function MembershipPlans() {
             <span className="save-badge rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
               Save up to 25%
             </span>
-          </div>
-        </header>
+          </div> */}
+          {/* Billing toggle */}
+        <div className="mt-6 flex flex-col items-center gap-3 sm:inline-flex sm:flex-row">
+        <div className="relative inline-flex rounded-full bg-slate-100 p-1">
+       <span
+       className="absolute inset-y-1 w-1/2 rounded-full bg-navy-900 shadow transition-transform duration-300 ease-out"
+       style={{ transform: isYearly ? "translateX(100%)" : "translateX(0)" }}
+       />
+      {["monthly", "yearly"].map((option) => (
+       <button
+        key={option}
+        type="button"
+        onClick={() => setBilling(option)}
+        className={`relative z-10 w-24 rounded-full py-2 text-sm font-semibold capitalize transition-colors sm:w-28 ${
+          billing === option ? "text-white" : "text-slate-600"
+        }`}
+       >
+        {option}
+      </button>
+      ))}
+     </div>
+     <span className="save-badge whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
+         Save up to 25%
+     </span>
+     </div>
+      </header>
 
         {/* Plans */}
         <div className="plans-grid grid items-stretch gap-6 md:grid-cols-3">
