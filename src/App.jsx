@@ -13,6 +13,7 @@ import Register from "./pages/Register";
 import StudentDashboard from "./pages/StudentDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import CategoryDetail from "./pages/CategoryDetail";
+import BookCursor from "./components/categories/BookCursor";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -21,11 +22,12 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {!isAdmin && (
+      <BookCursor />
+      {/* {!isAdmin && (
       <div className="flying-book" aria-hidden="true">
         <span>📖</span>
       </div>
-      )}
+      )} */}
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />

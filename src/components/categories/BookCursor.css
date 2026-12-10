@@ -1,0 +1,15 @@
+.book-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  font-size: 30px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+@media (hover: none) {
+  .book-cursor {
+    display: none;
+  }
+}
