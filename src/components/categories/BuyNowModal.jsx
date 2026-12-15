@@ -354,10 +354,10 @@ export default function BuyNowModal({ book, onClose }) {
           <div className="py-8 text-center">
             <div className="text-5xl mb-3">✅</div>
             <h3 className="font-serif text-2xl font-bold text-[#0f2a5c]">
-              Order place ho gaya!
+              Your order has been placed successfully!
             </h3>
             <p className="mt-2 text-sm text-gray-600">
-              "{book.title}" ke liye aapka order mil gaya hai.
+              Your order for "{book.title}" has been placed.
             </p>
             <button
               onClick={onClose}
