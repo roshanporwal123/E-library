@@ -3,6 +3,7 @@ import BestsellerShelf from "../components/categories/BestsellerShelf";
 import TopAuthors from "../components/categories/TopAuthors";
 import TopReaders from "../components/categories/TopReaders";
 import DigitalBookshelf from "../components/categories/DigitalBookshelf";
+import LibraryCounterAnimation from "../components/categories/LibraryCounterAnimation";
 
 import "./Home.css";
 
@@ -138,7 +139,9 @@ export default function Home() {
       <Section title="Featured Books" subtitle="Hand-picked by our librarians" books={books} />
       <Section title="Popular Books" subtitle="Most borrowed this month" books={popular} />
       <Section title="New Arrivals" subtitle="Freshly added to the shelves" books={arrivals} />
-
+      
+      <LibraryCounterAnimation />
+      
       {/* CATEGORIES */}
       <section className="section">
         <div className="section-head">
@@ -170,6 +173,7 @@ export default function Home() {
        
        <DigitalBookshelf />
        <BestsellerShelf/>
+     
 
       {/* MEMBERSHIP CTA */}
       <section className="cta">
